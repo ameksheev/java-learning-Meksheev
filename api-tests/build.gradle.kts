@@ -16,6 +16,7 @@ dependencies {
     implementation("org.assertj:assertj-core:3.27.7")
     implementation("io.rest-assured:rest-assured:5.5.6")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.19.0")
+    testImplementation("org.seleniumhq.selenium:selenium-java:4.33.0")
 }
 
 tasks.test {
