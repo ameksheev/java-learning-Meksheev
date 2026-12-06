@@ -33,3 +33,7 @@ tasks.register('myFirstTestRun') {
         println 'Test run is over'
     }
 }
+
+tasks.register('apiTests') {
+        dependsOn ':api-tests:test'
+    }
