@@ -1,2 +1,3 @@
 rootProject.name = 'profect-for-learning'
 include 'unit'
+include 'api-tests'

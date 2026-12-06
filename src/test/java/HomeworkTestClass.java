@@ -54,6 +54,7 @@ public class HomeworkTestClass {
     void testGetGrade(int score) {
         String grade = Homework.getGrade(score);
         System.out.println("Метод getGrade: " + score + " = " + grade);
+        given()
     }
 
 }
