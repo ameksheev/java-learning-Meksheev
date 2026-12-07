@@ -146,8 +146,11 @@ public class GoodsListTest {
 
     @Test
     void getMissingGoodReturns404() {
-        Response response = GoodsApi.getGood(0);
+        Response created = GoodsApi.addGood("Apple", 1.5);
+        int id = created.jsonPath().getInt("data.id");
+        GoodsApi.deleteGood(id);
 
+        Response response = GoodsApi.getGood(id);
         BasicApiAssert.assertThat(response)
                 .statusCodeIsEqual(404)
                 .bodyFieldExists("message");
@@ -168,7 +171,11 @@ public class GoodsListTest {
 
     @Test
     void deleteMissingGoodReturns404() {
-        Response response = GoodsApi.deleteGood(0);
+        Response created = GoodsApi.addGood("Apple", 1.5);
+        int id = created.jsonPath().getInt("data.id");
+        GoodsApi.deleteGood(id);
+
+        Response response = GoodsApi.deleteGood(id);
 
         BasicApiAssert.assertThat(response)
                 .statusCodeIsEqual(404);
@@ -202,7 +209,11 @@ public class GoodsListTest {
 
     @Test
     void updateMissingGoodReturns404() {
-        Response response = GoodsApi.updateGood(0, "Apple", 1.5);
+        Response created = GoodsApi.addGood("Apple", 1.5);
+        int id = created.jsonPath().getInt("data.id");
+        GoodsApi.deleteGood(id);
+
+        Response response = GoodsApi.updateGood(id, "Apple", 1.5);
 
         BasicApiAssert.assertThat(response)
                 .statusCodeIsEqual(404);
