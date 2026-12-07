@@ -1,5 +1,7 @@
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.Selenide;
+import config.PROPS;
+import endpoints.UiUrls;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -15,7 +17,7 @@ public class ShopUiTestsSelenide {
     @BeforeEach
     void openBrowser() {
         Configuration.browser = "chrome";
-        Configuration.timeout = 5000;
+        Configuration.timeout = PROPS.uiConfig.timeout();
     }
 
     @AfterEach
@@ -25,9 +27,9 @@ public class ShopUiTestsSelenide {
 
     @Test
     void addedGoodOnVitrine() {
-        open("http://localhost:8080/admin");
-        $("#username").setValue("admin");
-        $("#password").setValue("secret123");
+        open(PROPS.uiConfig.url() + UiUrls.ADMIN);
+        $("#username").setValue(PROPS.uiConfig.login());
+        $("#password").setValue(PROPS.uiConfig.password());
         $x("//button[text()='Sign in']").click();
 
         String name = "Чайник";
@@ -37,14 +39,14 @@ public class ShopUiTestsSelenide {
 
         $x("//tbody//input[@value='" + name + "']").shouldBe(visible);
 
-        open("http://localhost:8080/");
+        open(PROPS.uiConfig.url());
         $x("//h4[text()='" + name + "']").shouldBe(exactText(name));
     }
 
 
     @Test
     void addedGoodInCart() {
-        open("http://localhost:8080/");
+        open(PROPS.uiConfig.url());
 
         String name = $x("//div[@id='products-list']//h4").getText();
 
@@ -56,7 +58,7 @@ public class ShopUiTestsSelenide {
 
     @Test
     void adminWrongredentials() {
-        open("http://localhost:8080/admin");
+        open(PROPS.uiConfig.url() + UiUrls.ADMIN);
         $("#username").setValue("1223");
         $("#password").setValue("123");
         $x("//button[text()='Sign in']").click();
@@ -67,7 +69,7 @@ public class ShopUiTestsSelenide {
 
     @Test
     void GoodsIsKeptAfterRefresh() {
-        open("http://localhost:8080/");
+        open(PROPS.uiConfig.url());
 
         String name = $x("//div[@id='products-list']//h4").getText();
 
@@ -81,9 +83,9 @@ public class ShopUiTestsSelenide {
 
     @Test
     void orderOver300ShowsAlert() {
-        open("http://localhost:8080/admin");
-        $("#username").setValue("admin");
-        $("#password").setValue("secret123");
+        open(PROPS.uiConfig.url() + UiUrls.ADMIN);
+        $("#username").setValue(PROPS.uiConfig.login());
+        $("#password").setValue(PROPS.uiConfig.password());
         $x("//button[text()='Sign in']").click();
 
         String name = "Ваза";
@@ -92,7 +94,7 @@ public class ShopUiTestsSelenide {
         $("#add-btn").click();
         $x("//tbody//input[@value='" + name + "']").shouldBe(visible);
 
-        open("http://localhost:8080/");
+        open(PROPS.uiConfig.url());
         $x("//div[@data-name='" + name + "']//button[@data-action='add-to-cart']").click();
         $("#open-cart-btn").click();
         $("#makeOrder").click();

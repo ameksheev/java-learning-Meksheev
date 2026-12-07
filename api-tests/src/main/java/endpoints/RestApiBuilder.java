@@ -1,6 +1,7 @@
 package endpoints;
 
 import io.restassured.specification.RequestSpecification;
+import config.PROPS;
 
 import static io.restassured.RestAssured.given;
 
@@ -42,10 +43,10 @@ public class RestApiBuilder {
     }
 
     public static RequestSpecification getBaseRS() {
-        String url = "http://localhost:8080";
+        String url = PROPS.apiConfig.url();
         String path = "/goods";
-        String login = "admin";
-        String password = "secret123";
+        String login = PROPS.uiConfig.login();
+        String password = PROPS.uiConfig.password();
 
         return getBuilder(url)
                 .setBasePath(path)

@@ -1,6 +1,8 @@
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.Selenide;
+import config.PROPS;
 import endpoints.GoodsApi;
+import endpoints.UiUrls;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,7 +20,7 @@ public class ShopTask3Tests {
     @BeforeEach
     void openBrowser() {
         Configuration.browser = "chrome";
-        Configuration.timeout = 5000;
+        Configuration.timeout = PROPS.uiConfig.timeout();
     }
 
     @AfterEach
@@ -36,9 +38,9 @@ public class ShopTask3Tests {
         }
     }
     void loginToAdmin() {
-        open("http://localhost:8080/admin");
-        $("#username").setValue("admin");
-        $("#password").setValue("secret123");
+        open(PROPS.uiConfig.url() + UiUrls.ADMIN);
+        $("#username").setValue(PROPS.uiConfig.login());
+        $("#password").setValue(PROPS.uiConfig.password());
         $x("//button[text()='Sign in']").click();
     }
 
@@ -46,13 +48,13 @@ public class ShopTask3Tests {
     void payForThreeGoods() {
         loginToAdmin();
 
-        String name = "Кружка";
+        String name = PROPS.uiConfig.goodName();
         $("#n-name").setValue(name);
-        $("#n-price").setValue("10");
+        $("#n-price").setValue(String.valueOf(PROPS.uiConfig.goodPrice()));
         $("#add-btn").click();
         $x("//tbody//input[@value='" + name + "']").shouldBe(visible);
 
-        open("http://localhost:8080/");
+        open(PROPS.uiConfig.url());
         $x("//div[@data-name='" + name + "']//input[contains(@class,'qty-input')]").setValue("3");
         $x("//div[@data-name='" + name + "']//button[@data-action='add-to-cart']").click();
         $("#open-cart-btn").click();
@@ -70,7 +72,7 @@ public class ShopTask3Tests {
         GoodsApi.addGood(cup, 40);
         GoodsApi.addGood(plate, 60);
 
-        open("http://localhost:8080/");
+        open(PROPS.uiConfig.url());
         $x("//div[@data-name='" + cup + "']//button[@data-action='add-to-cart']").click();
         $x("//div[@data-name='" + plate + "']//button[@data-action='add-to-cart']").click();
         $("#open-cart-btn").click();
@@ -100,7 +102,7 @@ public class ShopTask3Tests {
 
         GoodsApi.addGood(oldName, oldPrice);
 
-        open("http://localhost:8080/");
+        open(PROPS.uiConfig.url());
         $x("//div[@data-name='" + oldName + "']//h4/following-sibling::div[1]")
                 .shouldBe(exactText(oldPrice + " ₽"));
 
@@ -111,7 +113,7 @@ public class ShopTask3Tests {
         $x("//tr[.//input[@value='" + oldName + "']]//button[@data-action='update']").click();
         $x("//div[contains(@class,'toast') and contains(text(),'обновлен')]").shouldBe(visible);
 
-        open("http://localhost:8080/");
+        open(PROPS.uiConfig.url());
         $x("//h4[text()='" + newName + "']").shouldBe(visible);
         $x("//div[@data-name='" + newName + "']//h4/following-sibling::div[1]").shouldBe(exactText(newPrice + " ₽"));
     }

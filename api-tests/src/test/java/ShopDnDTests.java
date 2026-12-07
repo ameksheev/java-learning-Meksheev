@@ -7,6 +7,7 @@ import io.restassured.response.Response;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import config.PROPS;
 
 import java.time.Duration;
 
@@ -18,7 +19,7 @@ import static com.codeborne.selenide.Selenide.open;
 
 public class ShopDnDTests {
 
-    String name = "Кружка";
+    String name;
     int id;
     SelenideElement card;
     SelenideElement cartButton = $x("//*[@id='open-cart-btn']");
@@ -26,11 +27,13 @@ public class ShopDnDTests {
     @BeforeEach
     void setup() {
         Configuration.browser = "chrome";
+        Configuration.timeout = PROPS.uiConfig.timeout();
 
-        Response created = GoodsApi.addGood(name, 10);
+        name = PROPS.uiConfig.goodName();
+        Response created = GoodsApi.addGood(name, PROPS.uiConfig.goodPrice());
         id = created.jsonPath().getInt("data.id");
 
-        open("http://localhost:8080/");
+        open(PROPS.uiConfig.url());
         card = $x("//*[@id='card-" + id + "']");
         card.shouldBe(visible);
     }

@@ -1,4 +1,5 @@
 import assertion.BasicApiAssert;
+import config.PROPS;
 import endpoints.GoodsApi;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.http.ContentType;
@@ -19,7 +20,7 @@ public class GoodsListTest {
     @Test
     void listIsEmpty() {
         given()
-                .baseUri("http://localhost:8080")
+                .baseUri(PROPS.apiConfig.url())
         .when()
                 .get("/goods/list")
         .then()
@@ -31,7 +32,7 @@ public class GoodsListTest {
     @Test
     void listIsEmptyRequestSpecification() {
         RequestSpecification listSpec = new RequestSpecBuilder()
-                .setBaseUri("http://localhost:8080")
+                .setBaseUri(PROPS.apiConfig.url())
                 .build();
 
         given()
@@ -46,8 +47,8 @@ public class GoodsListTest {
     @Test
     void createdGoodInList() {
         given()
-                .baseUri("http://localhost:8080")
-                .auth().basic("admin", "secret123")
+                .baseUri(PROPS.apiConfig.url())
+                .auth().basic(PROPS.uiConfig.login(), PROPS.uiConfig.password())
                 .contentType(ContentType.JSON)
                 .body("{\"name\":\"Apple\",\"price\":1.5}")
         .when()
@@ -56,7 +57,7 @@ public class GoodsListTest {
                 .statusCode(200);
 
         given()
-                .baseUri("http://localhost:8080")
+                .baseUri(PROPS.apiConfig.url())
         .when()
                 .get("/goods/list")
         .then()
@@ -67,8 +68,8 @@ public class GoodsListTest {
     @Test
     void createdGoodListAssertJ() {
         given()
-                .baseUri("http://localhost:8080")
-                .auth().basic("admin", "secret123")
+                .baseUri(PROPS.apiConfig.url())
+                .auth().basic(PROPS.uiConfig.login(), PROPS.uiConfig.password())
                 .contentType(ContentType.JSON)
                 .body("{\"name\":\"Pear\",\"price\":2.0}")
         .when()
@@ -79,7 +80,7 @@ public class GoodsListTest {
         Response response =
 
         given()
-                .baseUri("http://localhost:8080")
+                .baseUri(PROPS.apiConfig.url())
         .when()
                 .get("/goods/list")
         .then()
@@ -95,7 +96,7 @@ public class GoodsListTest {
     void deleteCreatedGoods() {
         List<Long> ids =
         given()
-                .baseUri("http://localhost:8080")
+                .baseUri(PROPS.apiConfig.url())
         .when()
                 .get("/goods/list")
         .then()
@@ -105,8 +106,8 @@ public class GoodsListTest {
                 .getList("goods.id", Long.class);
         for (Long id : ids) {
             given()
-                    .baseUri("http://localhost:8080")
-                    .auth().basic("admin", "secret123")
+                    .baseUri(PROPS.apiConfig.url())
+                    .auth().basic(PROPS.uiConfig.login(), PROPS.uiConfig.password())
             .when()
                     .delete("/goods/{id}", id)
             .then()
